@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Lưu và sắp xếp ảnh meme, hiệu ứng âm thanh và video mẫu.">
+  <meta name="theme-color" content="#FFFFFF">
+  <link rel="stylesheet" href="./styles.css">
+  <script defer src="./library.js"></script>
+  <script defer src="./backup.js"></script>
+  <script defer src="./media-view.js"></script>
+  <script defer src="./app.js"></script>
+  <title>Kho Media</title>
+</head>
+<body>
+  <a class="skip-link" href="#workspace">Đến nội dung chính</a>
+  <svg class="sprite" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="i-brand" viewBox="0 0 40 40">
+      <rect x="3" y="6" width="28" height="30" rx="8" transform="rotate(-12 17 21)" fill="#abaaff"/>
+      <rect x="8" y="4" width="30" height="32" rx="9" fill="#524af0" stroke="white" stroke-width="2"/>
+      <path d="M19 14a1.5 1.5 0 0 1 2.3-1.2l9 6a1.45 1.45 0 0 1 0 2.4l-9 6A1.5 1.5 0 0 1 19 26Z" fill="white"/>
+    </symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-list" viewBox="0 0 24 24"><path d="M4 5.5h1m4 0h11M4 12h1m4 0h11M4 18.5h1m4 0h11"/></symbol>
+    <symbol id="i-folder-plus" viewBox="0 0 24 24"><path d="M2.5 6a2 2 0 0 1 2-2H10l2 2.5h7.5a2 2 0 0 1 2 2V18a2 2 0 0 1-2 2h-15a2 2 0 0 1-2-2Z"/><path d="M12 10.5V16m-2.75-2.75h5.5"/></symbol>
+    <symbol id="i-rename" viewBox="0 0 24 24"><path d="m4 16 12-12a2.8 2.8 0 0 1 4 4L8 20l-5 1zM14 6l4 4M13 21h8"/></symbol>
+    <symbol id="i-first" viewBox="0 0 24 24"><path d="M4 4h16M12 20V8m-5 5 5-5 5 5"/></symbol>
+    <symbol id="i-last" viewBox="0 0 24 24"><path d="M4 20h16M12 4v12m-5-5 5 5 5-5"/></symbol>
+    <symbol id="i-position" viewBox="0 0 24 24"><path d="M7 20V4M3 8l4-4 4 4m6-4v16m-4-4 4 4 4-4"/></symbol>
+    <symbol id="i-image" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 16-5-5L6 21"/></symbol>
+    <symbol id="i-sound" viewBox="0 0 24 24"><path d="M3 10v4m4-7v10m5-14v18m5-14v10m4-7v4"/></symbol>
+    <symbol id="i-video" viewBox="0 0 24 24"><rect x="2.5" y="4.5" width="19" height="15" rx="3"/><path d="m10 8.5 5.5 3.5-5.5 3.5Z"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4 7h16m-10 4v6m4-6v6M6 7l1 13h10l1-13M9 7V4h6v3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-4-4 4 4 4-4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V4m-4 4 4-4 4 4M4 16v4h16v-4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2-5.6-3-5.6 3 1.1-6.2L3 9.6l6.2-.9Z"/></symbol>
+    <symbol id="i-more" viewBox="0 0 24 24"><circle cx="5" cy="12" r="1"/><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/></symbol>
+    <symbol id="i-grid" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></symbol>
+    <symbol id="i-drive" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M3 14h18m-5 2.5h2"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+    <symbol id="i-play" viewBox="0 0 24 24"><path d="m9 5 11 7-11 7Z"/></symbol>
+    <symbol id="i-pause" viewBox="0 0 24 24"><path d="M9 5v14m6-14v14"/></symbol>
+    <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></symbol>
+    <symbol id="i-restore" viewBox="0 0 24 24"><path d="M5 4v6h6M5.5 9a8 8 0 1 1-.3 6"/></symbol>
+    <symbol id="i-warning" viewBox="0 0 24 24"><path d="M10.3 5.2a2 2 0 0 1 3.4 0l7 12A2 2 0 0 1 19 20H5a2 2 0 0 1-1.7-2.8l7-12ZM12 10v3m0 3h.01"/></symbol>
+  </svg>
+
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="./index.html" aria-label="Kho Media, trang chủ">
+        <svg class="brand-mark" aria-hidden="true"><use href="#i-brand"/></svg>
+        <span>Kho Media</span>
+      </a>
+      <div class="search-box" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input id="search" type="search" autocomplete="off" spellcheck="false" placeholder="Tìm tệp trong thư mục này" aria-label="Tìm tệp trong thư mục này" aria-keyshortcuts="Control+k Meta+k" disabled>
+        <kbd aria-hidden="true">Ctrl K</kbd>
+        <button class="icon-button" id="clear-search" type="button" aria-label="Xóa từ khóa" hidden><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </div>
+      <div class="toolbar" aria-label="Công cụ thư viện" role="group">
+        <button class="button secondary" id="import-backup" type="button" aria-label="Nhập bản sao lưu" title="Nhập bản sao lưu ZIP" disabled><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span>Nhập ZIP</span></button>
+        <button class="button secondary" id="export-backup" type="button" aria-label="Xuất bản sao lưu" title="Xuất bản sao lưu ZIP" disabled><svg class="icon" aria-hidden="true"><use href="#i-download"/></svg><span>Xuất ZIP</span></button>
+        <input id="backup-input" type="file" accept=".zip,application/zip" hidden>
+        <button class="button toolbar-trash" id="open-trash" type="button" aria-label="Thùng rác" title="Thùng rác" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Thùng rác</span><span id="trash-count" class="toolbar-count" hidden></span></button>
+      </div>
+    </header>
+
+    <aside class="rail">
+      <nav class="library-nav" aria-label="Thư viện">
+        <div class="rail-label" aria-hidden="true">THƯ VIỆN</div>
+        <button class="nav-button" type="button" data-kind="image" aria-pressed="true"><svg class="icon" aria-hidden="true"><use href="#i-image"/></svg><span>Meme Img</span><span class="nav-count" id="image-count" aria-label="0 ảnh">0</span></button>
+        <button class="nav-button" type="button" data-kind="audio" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-sound"/></svg><span>Sound Effect</span><span class="nav-count" id="audio-count" aria-label="0 âm thanh">0</span></button>
+        <button class="nav-button" type="button" data-kind="video" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-video"/></svg><span>Video mẫu</span><span class="nav-count" id="video-count" aria-label="0 video">0</span></button>
+      </nav>
+      <section class="folder-panel" aria-labelledby="folder-heading">
+        <h2 class="rail-label" id="folder-heading">Thư mục</h2>
+        <div class="folder-list" id="folder-list"></div>
+      </section>
+      <div class="storage-note">
+        <svg class="icon" aria-hidden="true"><use href="#i-drive"/></svg>
+        <div>
+          <div class="storage-label">Lưu trên trình duyệt</div>
+          <div class="storage-detail"><span class="save-status" id="save-status" role="status">Đang tải…</span><span id="stored-size" title="Tổng dung lượng tệp, bao gồm Thùng rác"></span></div>
+        </div>
+      </div>
+    </aside>
+
+    <main class="workspace" id="workspace" data-kind="image" data-view="grid" tabindex="-1" aria-labelledby="page-title" aria-busy="true">
+      <header class="page-header">
+        <div class="page-heading">
+          <h1 id="page-title">Meme Img</h1>
+          <p><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg><span id="page-description">Ngoài thư mục</span><span id="scope-size"></span></p>
+        </div>
+        <button id="create-folder" class="button secondary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-folder-plus"/></svg>Tạo thư mục</button>
+      </header>
+
+      <div class="dropzone" id="dropzone">
+        <input id="media-input" type="file" hidden multiple>
+        <input id="media-folder-input" type="file" hidden webkitdirectory multiple>
+        <img class="drop-art" src="./media-folder.svg" width="290" height="182" alt="" draggable="false">
+        <div class="drop-copy">
+          <h2 id="drop-title">Kéo thả ảnh vào đây</h2>
+          <p id="drop-formats">JPG, PNG, WEBP, GIF</p>
+        </div>
+        <div class="drop-actions">
+          <button id="open-media-picker" class="button primary" type="button" aria-describedby="drop-formats" disabled><svg class="icon" aria-hidden="true"><use href="#i-upload"/></svg><span id="pick-label">Chọn ảnh</span></button>
+          <button id="open-folder-picker" class="button secondary" type="button" title="Chọn thư mục từ máy" disabled><svg class="icon" aria-hidden="true"><use href="#i-folder"/></svg>Chọn thư mục</button>
+        </div>
+      </div>
+      <div id="workspace-error" class="error-panel" role="alert" hidden></div>
+      <section id="library-content" aria-label="Tệp trong thư mục" hidden>
+        <div class="library-tools">
+          <div class="view-switch" role="group" aria-label="Cách hiển thị">
+            <button type="button" class="icon-button" data-layout="grid" aria-pressed="true" title="Dạng lưới" aria-label="Dạng lưới"><svg class="icon" aria-hidden="true"><use href="#i-grid"/></svg></button>
+            <button type="button" class="icon-button" data-layout="list" aria-pressed="false" title="Dạng danh sách" aria-label="Dạng danh sách"><svg class="icon" aria-hidden="true"><use href="#i-list"/></svg></button>
+          </div>
+          <button class="button scope-delete" id="trash-all" type="button" aria-label="Xóa tất cả" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg><span>Xóa tất cả</span></button>
+        </div>
+        <section class="collection" aria-labelledby="star-title" hidden>
+          <div class="collection-heading">
+            <svg class="icon gold" aria-hidden="true"><use href="#i-star"/></svg>
+            <h2 id="star-title">Đã gắn sao</h2><span class="section-count" id="star-count" aria-label="0 mục">0</span>
+          </div>
+          <div id="star-content" class="collection-content"></div>
+        </section>
+        <section class="collection" aria-labelledby="regular-title" hidden>
+          <div class="collection-heading">
+            <h2 id="regular-title">Ảnh</h2><span class="section-count" id="regular-count" aria-label="0 mục">0</span>
+          </div>
+          <div id="regular-content" class="collection-content"></div>
+        </section>
+      </section>
+      <div id="no-results" class="empty" hidden>
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <strong>Không tìm thấy tệp phù hợp</strong>
+        <button class="button secondary" id="reset-search" type="button">Hiện tất cả tệp</button>
+      </div>
+      <p class="visually-hidden" id="search-summary" role="status"></p>
+      <noscript><p class="error-panel">Hãy bật JavaScript để dùng Kho Media.</p></noscript>
+    </main>
+  </div>
+
+  <div class="action-menu" id="action-menu" aria-label="Thao tác với mục đã chọn" role="group" popover="auto"></div>
+
+  <dialog class="dialog" id="task-dialog" aria-labelledby="task-title">
+    <div class="dialog-header"><h2 id="task-title"></h2><button class="icon-button" id="close-task" type="button" aria-label="Đóng"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div id="task-body" class="dialog-body"></div>
+  </dialog>
+
+  <dialog class="dialog trash-dialog" id="trash-dialog" aria-labelledby="trash-title">
+    <div class="dialog-header"><h2 id="trash-title"><span class="dialog-icon"><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg></span>Thùng rác</h2><button class="icon-button" id="close-trash" type="button" aria-label="Đóng Thùng rác"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="dialog-body trash-body">
+      <div class="trash-controls">
+        <div class="filters" aria-label="Lọc Thùng rác" role="group">
+          <button class="button filter" type="button" data-filter="all" aria-pressed="true">Tất cả</button>
+          <button class="button filter" type="button" data-filter="image" aria-pressed="false">Ảnh</button>
+          <button class="button filter" type="button" data-filter="audio" aria-pressed="false">Âm thanh</button>
+          <button class="button filter" type="button" data-filter="video" aria-pressed="false">Video</button>
+        </div>
+        <div class="trash-actions" role="group" aria-label="Thao tác hàng loạt">
+          <button id="restore-trash-all" class="button secondary" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-restore"/></svg>Khôi phục tất cả</button>
+          <button id="purge-trash-all" class="button scope-delete" type="button" disabled><svg class="icon" aria-hidden="true"><use href="#i-trash"/></svg>Xóa tất cả</button>
+        </div>
+      </div>
+      <p class="trash-feedback" id="trash-feedback" role="status" hidden></p>
+      <div id="trash-list" class="trash-list"></div>
+    </div>
+  </dialog>
+
+  <div class="notices" id="notices" aria-label="Thông báo"></div>
+  <template id="notice-template"><div class="notice"><span class="notice-text" role="status"></span><div class="notice-actions"></div></div></template>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const workspace = document.getElementById('workspace');
+      if (workspace.dataset.started) return;
+      const status = document.getElementById('save-status');
+      const alert = document.getElementById('workspace-error');
+      status.dataset.state = 'error';
+      status.textContent = 'Không tải được ứng dụng';
+      alert.textContent = location.protocol === 'file:'
+        ? 'Hãy giải nén toàn bộ gói ZIP, rồi mở index.html trong thư mục đã giải nén.'
+        : 'Hãy kiểm tra các tệp trong gói mã nguồn đã có trên máy chủ, rồi tải lại trang.';
+      alert.hidden = false;
+      workspace.setAttribute('aria-busy', 'false');
+    });
+  </script>
+</body>
+</html>
